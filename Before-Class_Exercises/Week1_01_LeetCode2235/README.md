@@ -94,7 +94,7 @@ Actual results below were produced by compiling `src/2235.cpp` with g++ and runn
 |---|---|---|
 | Logic | - | Direct addition |
 | Edge Cases | - | - |
-| Input/Output Handling | Same | Same |
+| Output Handling | Same | Same |
 | Complexity | Same | Same |
 | Code Quality | - | - |
 

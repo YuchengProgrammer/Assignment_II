@@ -101,7 +101,7 @@ Actual results below were produced by compiling `src/2469.cpp` with g++ and runn
 |---|---|---|
 | Logic | - | Formula with doubles |
 | Edge Cases | - | - |
-| Input/Output Handling | Same | Same |
+| Output Handling | Same | Same |
 | Complexity | Same | Same |
 | Code Quality | - | - |
 

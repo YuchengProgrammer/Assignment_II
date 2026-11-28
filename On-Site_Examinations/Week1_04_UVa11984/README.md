@@ -114,7 +114,7 @@ Actual results below were produced by compiling `src/uva11984.cpp` with g++ and 
 |---|---|---|
 | Logic | - | Formula on difference |
 | Edge Cases | - | - |
-| Input/Output Handling | Same | Same |
+| Output Handling | Same | Same |
 | Complexity | Same | Same |
 | Code Quality | - | - |
 

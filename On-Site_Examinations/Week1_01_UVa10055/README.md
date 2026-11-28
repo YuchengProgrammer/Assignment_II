@@ -118,7 +118,7 @@ Actual results below were produced by compiling `src/10055.cpp` with g++ and run
 |---|---|---|
 | Logic | Uses `abs()` | Explicit if/else |
 | Edge Cases | Same | Same |
-| Input/Output Handling | Same | Same |
+| Output Handling | Same | Same |
 | Complexity | Same | Same |
 | Code Quality | Fast I/O + comments | Simpler, no `<cmath>` |
 

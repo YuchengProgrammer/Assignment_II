@@ -112,7 +112,7 @@ Actual results below were produced by compiling `src/10071.cpp` with g++ and run
 |---|---|---|
 | Logic | Same | Same |
 | Edge Cases | Same | Same |
-| Input/Output Handling | Same | Same |
+| Output Handling | Same | Same |
 | Complexity | Same | Same |
 | Code Quality | Fast I/O | Extra variable d |
 

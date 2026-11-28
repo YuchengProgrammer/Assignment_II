@@ -100,7 +100,7 @@ Actual results below were produced by compiling `src/2413.cpp` with g++ and runn
 |---|---|---|
 | Logic | - | Parity check |
 | Edge Cases | - | - |
-| Input/Output Handling | Same | Same |
+| Output Handling | Same | Same |
 | Complexity | Same | Same |
 | Code Quality | - | - |
 
