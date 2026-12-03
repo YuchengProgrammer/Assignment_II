@@ -7,10 +7,10 @@
 - **Problem Title:** Hashmat the Brave Warrior
 - **Problem Link:** https://onlinejudge.org/external/100/10055.pdf
 - **Language / Version:** C++17 (g++)
-- **Submission Result:** Accepted
-- **Source Code (Initial/Fail):** [src/uva10055.cpp](./src/uva10055.cpp)
+- **Submission Result:** Compile Error -> Accepted
+- **Source Code (Initial/Fail):** [src/10055_initial.cpp](./src/10055_initial.cpp)
 - **Source Code (Final/Accepted):** [src/10055.cpp](./src/10055.cpp)
-- **Review Date:** 2026-11-28
+- **Review Date:** 2026-12-03
 
 ## 2. Problem Statement in My Own Words
 
@@ -23,9 +23,9 @@
 
 ### Initial Thoughts
 
-- Read two `int`s and print `a - b`.
-- Risk: the order of the two numbers is not guaranteed, and values exceed `int` range.
-- Using `int` overflows for inputs near 2^32, and `a - b` can be negative.
+- In class I answered the worksheet questions (Q1-Q5): read two `int`s once, then loop and print the larger minus the smaller.
+- Risk: I was not sure how to keep reading until the input ends (Q3), and I chose `int` for the type (Q1).
+- `int` overflows near 2^32, reading only once handles just the first pair, and the loop condition was never finished.
 
 ### Final Strategy
 
@@ -55,26 +55,32 @@ END
 
 ```cpp
 #include <iostream>
-#include <cmath>
 using namespace std;
 
-int main()
-{   
-    ios_base::sync_with_stdio(false); //預設情況下，C++ 會將自己的串流(cin/cout)與 C 的串流(scanf/printf)進行同步，以便混用。關閉這個同步可以移除沈重的相容性開銷。
-    cin.tie(NULL); //加速輸入/輸出
-    long long a; // input <= 2^32，超過int(2^31)最大能夠裝載的極限(21 億)，如果硬塞進 int 裡面，會發生整數溢位(Integer Overflow)，所以用long long(9*10^18)儲存。
-    long long b;
-    while (cin >> a >> b)
-    {   
-        cout << abs(a-b) << "\n";
+int main() {
+    // Q1: What type should be used for very large integers? int
+    // Q2: What are the two values to read each time? num1 num2
+    int num1 = 0;
+    int num2 = 0;
+    cin >> num1, cin >> num2;
+    // Q3: How do we continue reading until the input ends?
+     while ( i < 3)  {
+        // Q4: Which value is larger?
+        if ( num1 > num2) {
+            cout << num1 - num2 << endl;
+        } else {
+            cout << num2 - num1 << endl;
+        }
     }
+
+    // Q5: What value should the program return on success?
     return 0;
-}
 ```
 
 **Why it failed:**
 
-- No rejected version. The first version used `abs()` from `<cmath>` with fast I/O; the final rewrite uses an explicit if/else so it does not depend on which `abs` overload is picked.
+- Does not compile: `i` is never declared and the closing `}` of `main` is missing.
+- Even if it compiled: input is read only once outside the loop, `while (i < 3)` is not an EOF loop (it never ends since `i` never changes), and `int` overflows for values near 2^32 (e.g. `4294967296 0`).
 
 ### Correct Code
 
@@ -94,8 +100,10 @@ int main() {
 
 **Why it works:**
 
-- Both operands are 64-bit, so the difference is exact for all inputs up to 2^32.
+- `while (cin >> a >> b)` reads a new pair each time and stops at EOF (answers Q3).
+- Both operands are `long long`, so the difference is exact for all inputs up to 2^32 (answers Q1).
 - Subtracting the smaller from the larger always gives a non-negative result.
+- A second accepted version, `uva10055.cpp`, does the same with `abs()` and fast I/O.
 
 ## 6. Test Evidence
 
@@ -108,7 +116,10 @@ Actual results below were produced by compiling `src/10055.cpp` with g++ and run
 | Edge case | <code>5 5</code> | <code>0</code> | <code>0</code> ✅ | Equal values |
 | Stress case (if applicable) | N/A | - | - | Input sizes are small |
 
-- No test failed on the final version.
+- Normal case: the initial version (`10055_initial.cpp`) gave a compile error instead of the expected output.
+- Boundary case: the initial version (`10055_initial.cpp`) gave a compile error instead of the expected output.
+- Edge case: the initial version (`10055_initial.cpp`) gave a compile error instead of the expected output.
+- The final version passes all of these tests.
 
 ## 7. Difference and Reflection
 
@@ -116,16 +127,16 @@ Actual results below were produced by compiling `src/10055.cpp` with g++ and run
 
 | Item | Fail Code | Correct Code |
 |---|---|---|
-| Logic | Uses `abs()` | Explicit if/else |
-| Edge Cases | Same | Same |
-| Output Handling | Same | Same |
+| Logic | Reads once, unfinished loop | `while (cin >> a >> b)` until EOF |
+| Edge Cases | `int` overflows at 2^32 | `long long` handles 2^32 |
+| Output Handling | Only first pair; `endl` | Every pair; `"\n"` |
 | Complexity | Same | Same |
-| Code Quality | Fast I/O + comments | Simpler, no `<cmath>` |
+| Code Quality | Undeclared `i`, missing `}` | Compiles, short and complete |
 
 ### Reflection
 
-- **Root cause:** Knowing the input range up front is what decides the data type.
-- **Lesson learned:** Check the maximum input value before choosing `int`.
+- **Root cause:** I did not know the EOF reading pattern and did not check the input range before choosing `int`.
+- **Lesson learned:** `while (cin >> a >> b)` is the standard way to read until the input ends; check the maximum value before choosing a type.
 - **Next action:** Before submitting, run the sample plus one boundary and one edge case locally.
 
 ## 8. AI Usage Disclaimer
