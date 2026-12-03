@@ -144,12 +144,3 @@ g++ -std=c++17 -D_GLIBCXX_ASSERTIONS -DSOL='"1480_accepted.cpp"' test.cpp
 | Problem ID / Title | AI Tool Used | How It Was Used | Verification Performed Independently |
 |---|---|---|---|
 | 1480 / Running Sum of 1d Array | Claude | 解釋前綴和的解題思路與語法；指出 fail code 中的兩處越界；協助整理本報告與本機測試程式 | TODO（例如：自己重新提交到 LeetCode 並取得 Accepted） |
-
-## 9. Final Re-review Checklist
-
-- [ ] The problem information, source-code links, and submission result are accurate.
-- [ ] The problem statement and reflection are written in my own words.
-- [x] The strategy, pseudocode, and complexity analysis match the final code.
-- [x] The fail-code explanation identifies a reproducible failing case or clearly explains what was incomplete.
-- [x] The test table includes actual evidence for normal, boundary, and edge cases.
-- [ ] The AI usage record is complete and accurate.

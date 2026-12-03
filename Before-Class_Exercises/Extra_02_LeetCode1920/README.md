@@ -128,12 +128,3 @@ g++ -std=c++17 -D_GLIBCXX_ASSERTIONS test.cpp
 | Problem ID / Title | AI Tool Used | How It Was Used | Verification Performed Independently |
 |---|---|---|---|
 | 1920 / Build Array from Permutation | Claude | 解釋解題思路與語法（巢狀索引、range-for）；提供範例解法；協助整理本報告與本機測試程式 | TODO（例如：自己寫一次並提交到 LeetCode） |
-
-## 9. Final Re-review Checklist
-
-- [ ] The problem information, source-code links, and submission result are accurate.
-- [ ] The problem statement and reflection are written in my own words.
-- [x] The strategy, pseudocode, and complexity analysis match the final code.
-- [ ] The fail-code explanation identifies a reproducible failing case or clearly explains what was incomplete.
-- [x] The test table includes actual evidence for normal, boundary, and edge cases.
-- [ ] The AI usage record is complete and accurate.

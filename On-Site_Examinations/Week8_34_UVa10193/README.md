@@ -143,14 +143,3 @@ Record which AI tools, if any, were used for each problem and how they were used
 | Problem ID / Title | AI Tool Used | How It Was Used | Verification Performed Independently |
 |---|---|---|---|
 |  |  |  |  |
-
-## 9. Final Re-review Checklist
-
-Before submitting, confirm the following:
-
-- [ ] The problem information, source-code links, and submission result are accurate.
-- [ ] The problem statement and reflection are written in my own words.
-- [ ] The strategy, pseudocode, and complexity analysis match the final code.
-- [ ] The fail-code explanation identifies a reproducible failing case or clearly explains what was incomplete.
-- [ ] The test table includes actual evidence for normal, boundary, and edge cases.
-- [ ] The AI usage record is complete and accurate.
